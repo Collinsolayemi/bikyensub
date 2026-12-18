@@ -1,0 +1,915 @@
+{
+  "info": {
+    "name": "MovieTime (TrackD Multi-Services) API",
+    "description": "Postman collection for MovieTime: Home/Discover, Categories, Search, Movie/Series Details, TMDB API Integration, Manual Movie/Episode Uploads, Watchlist, Watch History & Notifications.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://owner.trackd.live"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Home, Catalog & Search",
+      "item": [
+        {
+          "name": "Home Feed (Hero, Trending, Categories, Nollywood, Continue Watching)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/home",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "home"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Categories / Genres",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "categories"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Browse Titles (Movies / Series / Live TV / Kids)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/titles?type=movie&category=&trending=0",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "titles"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "movie"
+                },
+                {
+                  "key": "category",
+                  "value": ""
+                },
+                {
+                  "key": "trending",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search & Filter Titles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/search?q=action&type=all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "action"
+                },
+                {
+                  "key": "type",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Movie or Series Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/titles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "titles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Series Season Episodes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/titles/1/seasons/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "titles",
+                "1",
+                "seasons",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Movie APIs (TMDB & Archive.org)",
+      "item": [
+        {
+          "name": "Search TMDB Catalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/tmdb/search?q=Inception&type=multi",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "tmdb",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Inception"
+                },
+                {
+                  "key": "type",
+                  "value": "multi"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Import Movie / Series from TMDB",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/tmdb/import",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "tmdb",
+                "import"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tmdb_id\": 27205,\n  \"type\": \"movie\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Search Archive.org Movies (Free, No Key)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/archive/search?q=night+of+the+living+dead",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "archive",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "night+of+the+living+dead"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Import Movie from Archive.org",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/archive/import",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "archive",
+                "import"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"night_of_the_living_dead\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Manual Movie & Episode Uploads",
+      "item": [
+        {
+          "name": "Manual Upload Movie / Series (Multipart Video & Poster)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "upload"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Lagos Hustle",
+                  "type": "text"
+                },
+                {
+                  "key": "type",
+                  "value": "movie",
+                  "type": "text"
+                },
+                {
+                  "key": "quality",
+                  "value": "HD",
+                  "type": "text"
+                },
+                {
+                  "key": "age_rating",
+                  "value": "16+",
+                  "type": "text"
+                },
+                {
+                  "key": "release_year",
+                  "value": "2026",
+                  "type": "text"
+                },
+                {
+                  "key": "duration_min",
+                  "value": "115",
+                  "type": "text"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "A gripping Nollywood thriller.",
+                  "type": "text"
+                },
+                {
+                  "key": "is_trending",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "is_nollywood",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "stream_url",
+                  "value": "https://example.com/stream/lagos-hustle.mp4",
+                  "type": "text"
+                },
+                {
+                  "key": "poster_file",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "video_file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Series Episode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/titles/1/episodes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "titles",
+                "1",
+                "episodes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"season_number\": 1,\n  \"episode_number\": 1,\n  \"name\": \"Pilot\",\n  \"duration_min\": 45,\n  \"stream_url\": \"https://example.com/ep1.mp4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Title",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/titles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "titles",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_trending\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Title",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/titles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "titles",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Watchlist, Watch History & Notifications",
+      "item": [
+        {
+          "name": "Get My Watchlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/watchlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "watchlist"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add to Watchlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/watchlist/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "watchlist",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove from Watchlist",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/watchlist/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "watchlist",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Clear Watchlist",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/watchlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "watchlist"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Watch History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/history?type=all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Watch Progress",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/history/1/progress",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "history",
+                "1",
+                "progress"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"progress_seconds\": 1200,\n  \"duration_seconds\": 3600\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remove History Item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/history/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "history",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Clear Watch History",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/history",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "history"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/notifications?category=all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/notifications/1/read",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "notifications",
+                "1",
+                "read"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Clear Notifications",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/movietime/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "movietime",
+                "notifications"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

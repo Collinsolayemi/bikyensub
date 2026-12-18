@@ -1,0 +1,135 @@
+:root {
+  --bk-primary: #0f766e;
+  --bk-primary-dark: #115e59;
+  --bk-accent: #14b8a6;
+  --bk-bg: #f8fafc;
+  --bk-card: #ffffff;
+  --bk-text: #0f172a;
+  --bk-muted: #64748b;
+  --bk-border: #e2e8f0;
+}
+
+body.bikyensub-ui {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bk-bg);
+  color: var(--bk-text);
+}
+
+.bk-shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.bk-sidebar {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 24px 16px;
+}
+
+.bk-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bk-nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.bk-nav a.active,
+.bk-nav a:hover {
+  background: var(--bk-primary);
+  color: #ffffff;
+}
+
+.bk-main {
+  padding: 28px 32px;
+}
+
+.bk-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.bk-wallet-card {
+  background: linear-gradient(135deg, var(--bk-primary), var(--bk-primary-dark));
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.bk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.bk-action-card {
+  background: var(--bk-card);
+  border: 1px solid var(--bk-border);
+  border-radius: 12px;
+  padding: 18px;
+  text-decoration: none;
+  color: var(--bk-text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bk-action-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.bk-card {
+  background: var(--bk-card);
+  border: 1px solid var(--bk-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.bk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.bk-table th,
+.bk-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--bk-border);
+}
+
+.bk-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #dcfce7;
+  color: #166534;
+}
+
+@media (max-width: 900px) {
+  .bk-shell {
+    grid-template-columns: 1fr;
+  }
+}
